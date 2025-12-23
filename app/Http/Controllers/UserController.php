@@ -51,7 +51,7 @@ class UserController extends Controller
             return redirect()->route('users.index')->with('success', 'User created successfully!');
         } catch (\Exception $e) {
             DB::rollBack();
-            \Log::error($e);
+            \Log::error($e->getMessage());
             return redirect()->back()->with('error', 'Something went wrong while updating the user.')->withInput();
         }
     }
@@ -96,7 +96,7 @@ class UserController extends Controller
             return redirect()->route('users.index')->with('success', 'User updated successfully!');
         } catch (\Exception $e) {
             DB::rollBack();
-            \Log::error($e);
+            \Log::error($e->getMessage());
             return redirect()->back()->with('error', 'Something went wrong while updating the user.')->withInput();
         }
     }
@@ -111,7 +111,7 @@ class UserController extends Controller
             return redirect()->route('users.index')->with('success', 'User deleted successfully!');
         } catch (\Exception $e){
             DB::rollBack();
-            \Log::error($e);
+            \Log::error($e->getMessage());
             return redirect()->back()->with('error', 'Something went wrong while deleting the user.')->withInput();
         }
     }
