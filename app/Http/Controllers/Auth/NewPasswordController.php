@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules;
 use Illuminate\View\View;
+use Illuminate\Support\Facades\RateLimiter;
 
 class NewPasswordController extends Controller
 {
@@ -36,27 +37,60 @@ class NewPasswordController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
-        // Here we will attempt to reset the user's password. If it is successful we
-        // will update the password on an actual user model and persist it to the
-        // database. Otherwise we will parse the error and return the response.
-        $status = Password::reset(
-            $request->only('email', 'password', 'password_confirmation', 'token'),
-            function (User $user) use ($request) {
-                $user->forceFill([
-                    'password' => Hash::make($request->password),
-                    'remember_token' => Str::random(60),
-                ])->save();
+        $ipKey = 'password-reset-ip:' . $request->ip();
+        
+        if (RateLimiter::tooManyAttempts($ipKey, config('ratelimit.ip_rate_limit'))) {
+            $seconds = RateLimiter::availableIn($ipKey);
+            $minutes = ceil($seconds / 60);
+            
+            return back()->withErrors([
+                'email' => "Too many attempts. Please try again in {$minutes} mins."
+            ]);
+        }
 
-                event(new PasswordReset($user));
-            }
-        );
+        $email_hash = hash('sha256', strtolower($request->email));
+        $user = User::where('email_hash', $email_hash)->first();
 
-        // If the password was successfully reset, we will redirect the user back to
-        // the application's home authenticated view. If there is an error we can
-        // redirect them back to where they came from with their error message.
-        return $status == Password::PASSWORD_RESET
-                    ? redirect()->route('login')->with('status', __($status))
-                    : back()->withInput($request->only('email'))
-                        ->withErrors(['email' => __($status)]);
+        if (!$user) {
+            RateLimiter::hit($ipKey, config('ratelimit.ip_rate_limit_timeout'));
+            return back()->withInput($request->only('email'))
+                ->withErrors(['email' => trans('passwords.user')]);
+        }
+
+        // Validate the token
+        if (!Password::broker()->tokenExists($user, $request->token)) {
+            RateLimiter::hit($ipKey, config('ratelimit.ip_rate_limit_timeout'));
+            return back()->withInput($request->only('email'))
+                ->withErrors(['email' => trans('passwords.token')]);
+        }
+
+        try {
+
+            // Update the password
+            $user->forceFill([
+                'password' => Hash::make($request->password),
+                'remember_token' => Str::random(60),
+            ])->save();
+
+            // Delete the token
+            Password::broker()->deleteToken($user);
+
+            RateLimiter::clear($ipKey);
+
+            // Fire the password reset event
+            event(new PasswordReset($user));
+
+
+            return redirect()->route('login')->with('status', trans('passwords.reset'));
+
+        } catch (\Exception $e) {
+            \Log::error('Password reset failed: ' . $e->getMessage(), [
+                'email_hash' => $email_hash,
+                'ip' => $request->ip(),
+            ]);
+
+            return back()->withInput($request->only('email'))
+                ->withErrors(['email' => 'Failed to reset password. Please try again.']);
+        }
     }
 }

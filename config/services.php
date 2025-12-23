@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'gmail' => [
+        'app_name' => env('GMAIL_APP_NAME'),
+        'app_password' => env('GMAIL_APP_PASSWORD'),
+    ]
+
 ];
