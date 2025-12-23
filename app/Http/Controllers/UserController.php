@@ -37,6 +37,7 @@ class UserController extends Controller
             DB::beginTransaction();
             $user = User::create([
                 'name' => $validated['name'],
+                'email_hash' => hash('sha256', strtolower($validated['email'])),
                 'email' => $validated['email'],
                 'phone' => $validated['phone'],
                 'password' => Hash::make($validated['password']),
@@ -76,6 +77,7 @@ class UserController extends Controller
             $user = User::findOrFail($id);
             $user->update([
                 'name'   => $validated['name'],
+                'email_hash' => hash('sha256', strtolower($validated['email'])),
                 'email'  => $validated['email'],
                 'phone'  => $validated['phone'],
                 'status' => $validated['status'],

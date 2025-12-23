@@ -25,6 +25,7 @@ class User extends Authenticatable implements HasMedia
     protected $fillable = [
         'name',
         'email',
+        'email_hash',
         'password',
         'phone',
         'status'

@@ -15,13 +15,19 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        $user = User::firstOrCreate([
-            'name' => 'Admin',
-            'email' => 'admin@example.com',
-            'phone' => '9876543210',
-            'password' => Hash::make('Secret@123'),
-            'status' => 'Active',
-        ]);
+
+        Role::firstOrCreate(['name' => 'Admin']);
+
+        $user = User::firstOrCreate(
+            ['email_hash' => hash('sha256', strtolower('admin@example.com'))],
+            [
+                'name' => 'Admin',
+                'email' => 'admin@example.com',
+                'phone' => '9876543210',
+                'password' => Hash::make('Secret@123'),
+                'status' => 'Active',
+            ]
+        );
 
         if (!$user->hasMedia('image')) {
             $user->addMedia(public_path('images/default.jpg'))
