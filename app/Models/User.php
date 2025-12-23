@@ -44,6 +44,11 @@ class User extends Authenticatable implements HasMedia
         'image_url',
     ];
 
+    protected $casts = [
+        'email' => 'encrypted',
+        'phone' => 'encrypted',
+    ];
+
     /**
      * Get the attributes that should be cast.
      *
