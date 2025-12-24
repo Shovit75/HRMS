@@ -35,10 +35,11 @@ class PasswordResetLinkController extends Controller
         
         if (RateLimiter::tooManyAttempts($emailKey, config('ratelimit.email_rate_limit'))) {
             $seconds = RateLimiter::availableIn($emailKey);
-            $hours = ceil($seconds / 3600);
+            $h = intdiv($seconds, 3600);
+            $m = intdiv($seconds % 3600, 60);
             
             return back()->withErrors([
-                'email' => "Too many attempts. Please try again in {$hours} hours."
+                'email' => 'Too many attempts. Please try again in ' . trim(($h ? "$h hour(s) " : '') . ($m ? "$m minute(s)" : ''))
             ]);
         }
 

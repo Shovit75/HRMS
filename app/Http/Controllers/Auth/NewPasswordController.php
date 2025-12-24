@@ -76,6 +76,7 @@ class NewPasswordController extends Controller
             Password::broker()->deleteToken($user);
 
             RateLimiter::clear($ipKey);
+            RateLimiter::clear('password-reset-email:' . strtolower($request->email));
 
             // Fire the password reset event
             event(new PasswordReset($user));
