@@ -81,7 +81,6 @@ class NewPasswordController extends Controller
             // Fire the password reset event
             event(new PasswordReset($user));
 
-
             return redirect()->route('login')->with('status', trans('passwords.reset'));
 
         } catch (\Exception $e) {
