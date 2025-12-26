@@ -11,9 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('email_logs_in_email_logs', function (Blueprint $table) {
+        Schema::create('email_logs', function (Blueprint $table) {
             $table->id();
-            //
+            $table->string('message_id')->index(); //message id
+            $table->string('status')->nullable(); //event
+            $table->string('subject')->nullable(); //event
+            $table->string('recipent_email')->nullable();; //email
+            $table->string('sending_domain')->nullable(); //sending_domain_name
+            $table->string('sending_stream')->nullable(); //sending_stream
+            $table->timestamp('event_timestamp')->nullable(); //timestamp
+            $table->string('event_id')->nullable()->index(); //event_id
             $table->timestamps();
         });
     }
@@ -23,6 +30,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('email_logs_in_email_logs');
+        Schema::dropIfExists('email_logs');
     }
 };

@@ -9,6 +9,7 @@ use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use App\Notifications\ResetPassword as PasswordResetNotification;
 
 class User extends Authenticatable implements HasMedia
 {
@@ -69,4 +70,8 @@ class User extends Authenticatable implements HasMedia
         return $media ? $media->getUrl() : asset('images/default.jpg');
     }
 
+    public function sendPasswordResetNotification($token)
+    {
+        $this->notify(new PasswordResetNotification($token));
+    }
 }
