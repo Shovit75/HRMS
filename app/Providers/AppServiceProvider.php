@@ -31,7 +31,7 @@ class AppServiceProvider extends ServiceProvider
             // Store in database
             EmailLog::create([
                 'message_id' => $messageId,
-                'status' => 'Pending',
+                'status' => 'pending',
                 'subject' => $subject,
                 'recipent_email' => null,
                 'sending_domain' => null,
