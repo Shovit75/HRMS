@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('email_logs', function (Blueprint $table) {
             $table->id();
-            $table->string('message_id')->index(); //message id
+            $table->string('message_id')->nullable()->index(); //message id
             $table->string('status')->nullable(); //event
             $table->string('subject')->nullable(); //event
             $table->string('recipent_email')->nullable();; //email
