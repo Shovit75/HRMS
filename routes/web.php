@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\MailtrapWebhookController;
+use App\Http\Controllers\EmailLogController;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Support\Facades\Route;
 
@@ -29,6 +30,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/users/edit/{id}', [UserController::class, 'edit'])->name('users.edit');
     Route::post('/users/update/{id}', [UserController::class, 'update'])->name('users.update');
     Route::get('/users/delete/{id}', [UserController::class, 'delete'])->name('users.delete');
+
+    // Email Logs Controller
+    Route::get('/email-logs', [EmailLogController::class, 'index'])->name('email-logs.index');
 });
 
 require __DIR__.'/auth.php';

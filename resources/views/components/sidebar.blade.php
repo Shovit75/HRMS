@@ -35,6 +35,17 @@
             <span>Users</span>
         </a>
 
+        <a href="{{ route('email-logs.index') }}" 
+           class="group relative flex items-center px-4 py-4 text-base font-medium rounded-xl transition-all duration-200
+                  {{ request()->routeIs('email-logs.index') 
+                      ? 'bg-white dark:bg-gray-800 text-gray-800 dark:text-white shadow-md'
+                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50' }}">
+            <svg class="w-6 h-6 flex-shrink-0" style="margin-right: 8px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+            </svg>
+            <span>Email Logs</span>
+        </a>
+
         <!-- Section Divider -->
         <div class="pt-8 pb-4">
             <p class="px-3 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest">
