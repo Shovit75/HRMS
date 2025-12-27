@@ -35,6 +35,8 @@
             <span>Users</span>
         </a>
 
+        @if(auth()->user()->hasRole('Admin'))
+
         <a href="{{ route('email-logs.index') }}" 
            class="group relative flex items-center px-4 py-4 text-base font-medium rounded-xl transition-all duration-200
                   {{ request()->routeIs('email-logs.index') 
@@ -46,6 +48,8 @@
             <span>Email Logs</span>
         </a>
 
+        @endif
+        
         <!-- Section Divider -->
         <div class="pt-8 pb-4">
             <p class="px-3 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest">
