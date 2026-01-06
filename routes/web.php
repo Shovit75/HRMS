@@ -5,6 +5,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\MailtrapWebhookController;
 use App\Http\Controllers\EmailLogController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\SettingController;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Support\Facades\Route;
 
@@ -39,6 +40,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::get('/notifications/read/{id}', [NotificationController::class, 'read'])->name('notifications.read');
     Route::get('/notifications/view/{id}', [NotificationController::class, 'view'])->name('notifications.view');
+
+    Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
 
 });
 
