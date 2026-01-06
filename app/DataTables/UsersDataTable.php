@@ -58,6 +58,12 @@ class UsersDataTable extends DataTable
             ->orderBy('created_at', 'desc')
             ->newQuery();
 
+        if(!auth()->user()->hasRole('Admin')){
+            $model = $model->whereHas('roles', function($query) {
+                $query->where('name', '!=', 'Admin');
+            });
+        }
+
         if(isset($request->name)){
             $model->where('name', 'LIKE', '%' . $request->name . '%');
         }

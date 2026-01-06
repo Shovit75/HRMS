@@ -27,6 +27,11 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(MessageSent::class, function (MessageSent $event) {
             $messageId = $event->sent->getMessageId();
             $subject = $event->message->getSubject();
+
+            // Remove in production
+            if ($messageId === 'queued') {
+                $messageId = (string) \Illuminate\Support\Str::uuid();
+            }
             
             // Store in database
             EmailLog::create([

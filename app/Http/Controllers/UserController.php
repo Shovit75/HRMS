@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\DataTables\UsersDataTable;
+use App\Events\NotificationEvent;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -14,11 +15,17 @@ class UserController extends Controller
 {
     public function index(UsersDataTable $dataTable){
         $roles = Role::orderBy('name','asc')->get();
+        if(!auth()->user()->hasRole('Admin')){
+            $roles = Role::orderBy('name','asc')->where('name', '!=' ,'Admin')->get();
+        }
         return $dataTable->render('backend.users.index', compact('roles'));
     }
 
     public function create(){
         $roles = Role::orderBy('name','asc')->get();
+        if(!auth()->user()->hasRole('Admin')){
+            $roles = Role::orderBy('name','asc')->where('name', '!=' ,'Admin')->get();
+        }
         return view('backend.users.create', compact('roles'));
     }
 
@@ -48,17 +55,21 @@ class UserController extends Controller
                 $user->addMedia($request->file('image'))->toMediaCollection('image');
             }
             DB::commit();
-            return redirect()->route('users.index')->with('success', 'User created successfully!');
         } catch (\Exception $e) {
             DB::rollBack();
             \Log::error($e->getMessage());
             return redirect()->back()->with('error', 'Something went wrong while updating the user.')->withInput();
         }
+        event(new NotificationEvent(auth()->id(), 'Users Module', 'User Created', auth()->user()->name . ' created user: ' . $user->name));
+        return redirect()->route('users.index')->with('success', 'User created successfully!');
     }
 
     public function edit($id){
         $user = User::findOrFail($id);
         $roles = Role::orderBy('name','asc')->get();
+        if(!auth()->user()->hasRole('Admin')){
+            $roles = Role::orderBy('name','asc')->where('name', '!=' ,'Admin')->get();
+        }
         return view('backend.users.edit', compact('user','roles'));
     }
 
@@ -93,12 +104,13 @@ class UserController extends Controller
                 $user->addMedia($request->file('image'))->toMediaCollection('image');
             }
             DB::commit();
-            return redirect()->route('users.index')->with('success', 'User updated successfully!');
         } catch (\Exception $e) {
             DB::rollBack();
             \Log::error($e->getMessage());
             return redirect()->back()->with('error', 'Something went wrong while updating the user.')->withInput();
         }
+        event(new NotificationEvent(auth()->id(), 'Users Module', 'User updated', auth()->user()->name . ' updated user: ' . $user->name));
+        return redirect()->route('users.index')->with('success', 'User updated successfully!');
     }
 
     public function delete($id){
@@ -108,12 +120,13 @@ class UserController extends Controller
             $user->clearMediaCollection('image');
             $user->delete();
             DB::commit();
-            return redirect()->route('users.index')->with('success', 'User deleted successfully!');
         } catch (\Exception $e){
             DB::rollBack();
             \Log::error($e->getMessage());
             return redirect()->back()->with('error', 'Something went wrong while deleting the user.')->withInput();
         }
+        event(new NotificationEvent(auth()->id(), 'Users Module', 'User Deleted', auth()->user()->name . ' deleted user: ' . $user->name));
+        return redirect()->route('users.index')->with('success', 'User deleted successfully!');
     }
 
 }

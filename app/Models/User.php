@@ -74,4 +74,9 @@ class User extends Authenticatable implements HasMedia
     {
         $this->notify(new PasswordResetNotification($token));
     }
+
+    public function notifications()
+    {
+        return $this->hasMany(Notification::class);
+    }
 }
