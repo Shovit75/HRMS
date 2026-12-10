@@ -66,7 +66,7 @@
                                 Status
                             </label>
                             <div class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md dark:bg-gray-700 dark:text-gray-100">
-                                @if($notification->is_read)
+                                @if($notification->isReadByCurrentUser())
                                     <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
                                         Read
                                     </span>
@@ -91,7 +91,7 @@
 
                     <!-- Actions -->
                     <div class="flex justify-end gap-3 mt-6">
-                        @if(!$notification->is_read)
+                        @if(!$notification->isReadByCurrentUser())
                             <a href="{{ route('notifications.read', $notification->id) }}" 
                                 class="px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-md transition">
                                 Mark as Read

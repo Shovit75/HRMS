@@ -12,11 +12,11 @@ class Notification extends Model
         'title',
         'message',
         'link',
-        'is_read'
+        'read_by',
     ];
 
     protected $casts = [
-        'is_read' => 'boolean',
+        'read_by' => 'array',
         'created_at' => 'datetime'
     ];
 
@@ -25,27 +25,42 @@ class Notification extends Model
         return $this->belongsTo(User::class);
     }
 
-    public static function getLatestUnread(){
+    public function isReadByCurrentUser()
+    {
+        if (!auth()->check()) {
+            return false;
+        }
+        
+        return in_array(auth()->id(), $this->read_by ?? []);
+    }
 
-        if(!auth()->check()){
+    public function markAsReadBy($userId)
+    {
+        $readBy = $this->read_by ?? [];
+        
+        if (!in_array($userId, $readBy)) {
+            $readBy[] = $userId;
+            $this->update(['read_by' => $readBy]);
+        }
+    }
+
+    public static function getLatestUnread()
+    {
+        if (!auth()->check()) {
             return collect([]);
         }
 
-        if(auth()->user()->hasRole('Admin')){
-            return self::where('is_read', false)
-            ->select('id','message','is_read','user_id')
+        $query = self::select('id', 'message', 'read_by', 'user_id')
             ->latest()
-            ->limit(5)
-            ->get();
-        } 
+            ->limit(5);
 
-        return self::where('is_read', false)
-        ->where('user_id', auth()->id())
-        ->select('id','message','is_read','user_id')
-        ->latest()
-        ->limit(5)
-        ->get();
-        
+        $query->whereRaw('NOT JSON_CONTAINS(COALESCE(read_by, "[]"), ?)', [json_encode(auth()->id())]);
+
+        if (!auth()->user()->hasRole('Admin')) {
+            $query->where('user_id', auth()->id());
+        }
+
+        return $query->get();
     }
 
     public static function getUnreadCount()
@@ -54,13 +69,15 @@ class Notification extends Model
             return 0;
         }
 
-        if (auth()->user()->hasRole('Admin')) {
-            return self::where('is_read', false)->count();
+        $query = self::query();
+        
+        $query->whereRaw('NOT JSON_CONTAINS(COALESCE(read_by, "[]"), ?)', [json_encode(auth()->id())]);
+
+        if (!auth()->user()->hasRole('Admin')) {
+            $query->where('user_id', auth()->id());
         }
 
-        return self::where('is_read', false)
-            ->where('user_id', auth()->id())
-            ->count();
+        return $query->count();
     }
 
 }

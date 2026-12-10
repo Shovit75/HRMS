@@ -21,7 +21,7 @@ class NotificationEventListener implements ShouldQueue
             'type' => $event->type,
             'title' => $event->title,
             'message' => $event->message,
-            'is_read' => false,
+            'read_by' => null,
         ]);
     }
 }

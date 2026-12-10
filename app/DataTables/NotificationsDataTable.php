@@ -20,8 +20,8 @@ class NotificationsDataTable extends DataTable
             ->editColumn('type', function($row){
                 return '<div class="max-w-xs truncate" title="' . htmlspecialchars($row->type) . '">' . $row->type . '</div>';
             })
-            ->editColumn('is_read', function($row){
-                if($row->is_read){
+            ->addColumn('is_read', function($row){
+                if($row->isReadByCurrentUser()){
                     return '<span class="inline-flex items-center px-3 py-1">Read</span>';
                 } else {
                     return '<span class="inline-flex items-center px-3 py-1">Unread</span>';
@@ -43,7 +43,7 @@ class NotificationsDataTable extends DataTable
                 </a>';
 
                 $readBtn = '';
-                if($row->is_read == 0){
+                if(!$row->isReadByCurrentUser()){
                     $readBtn = '<a href="' . route('notifications.read', $row->id) . '" class="inline-flex items-center gap-1 px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-md transition shadow-sm">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
@@ -66,6 +66,7 @@ class NotificationsDataTable extends DataTable
             ->orderBy('created_at', 'desc')
             ->newQuery();
 
+        // If not admin, only show their own notifications
         if(!auth()->user()->hasRole('Admin')){
             $model = $model->where('user_id', auth()->id());
         }
@@ -75,14 +76,17 @@ class NotificationsDataTable extends DataTable
             $model->where('type', $request->type);
         }
 
-        // Filter by read status
-        if(isset($request->is_read) && $request->is_read !== ''){
-            $model->where('is_read', $request->is_read);
-        }
-
         // Filter by user
         if(isset($request->user_id) && $request->user_id){
             $model->where('user_id', $request->user_id);
+        }
+
+        if(isset($request->is_read) && $request->is_read !== ''){
+            if($request->is_read == '1'){
+                $model->whereRaw('JSON_CONTAINS(COALESCE(read_by, "[]"), ?)', [json_encode(auth()->id())]);
+            } else {
+                $model->whereRaw('NOT JSON_CONTAINS(COALESCE(read_by, "[]"), ?)', [json_encode(auth()->id())]);
+            }
         }
 
         // Search in user name, title and message
@@ -137,7 +141,7 @@ class NotificationsDataTable extends DataTable
                 ->title('Message')
                 ->orderable(false)
                 ->addClass('px-6 py-4'),
-            Column::make('is_read')
+            Column::computed('is_read')
                 ->title('Status')
                 ->orderable(false)
                 ->addClass('px-6 py-4'),

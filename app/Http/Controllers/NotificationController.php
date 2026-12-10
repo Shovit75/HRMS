@@ -17,9 +17,7 @@ class NotificationController extends Controller
         try{
             DB::beginTransaction();
             $notification = Notification::findOrFail($id);
-            $notification->update([
-                'is_read' => true,
-            ]);
+            $notification->markAsReadBy(auth()->id());
             DB::commit();
             return redirect()->route('notifications.index');
         } catch (\Exception $e) {
