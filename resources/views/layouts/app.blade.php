@@ -20,15 +20,14 @@
         <div class="min-h-screen bg-gray-100 dark:bg-gray-900">
             @include('layouts.navigation')
 
-            <div class="flex">
-                <!-- Sidebar - Always visible -->
+            <div class="flex min-h-[calc(100vh-4rem)] flex-col lg:flex-row">
                 <x-sidebar />
-            
+
                 <!-- Page Content -->
-                <main class="w-full">
+                <main class="min-w-0 flex-1">
 
                     @isset($header)
-                        <div class="py-6 px-4 sm:px-6 lg:px-8">
+                        <div class="px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
                             {{ $header }}
                         </div>
                     @endisset

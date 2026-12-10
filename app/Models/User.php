@@ -6,17 +6,15 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Spatie\Permission\Traits\HasRoles;
-use Spatie\MediaLibrary\HasMedia;
-use Spatie\MediaLibrary\InteractsWithMedia;
 use App\Notifications\ResetPassword as PasswordResetNotification;
 
-class User extends Authenticatable implements HasMedia
+class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
     use HasRoles;
-    use InteractsWithMedia;
 
     /**
      * The attributes that are mass assignable.
@@ -29,7 +27,9 @@ class User extends Authenticatable implements HasMedia
         'email_hash',
         'password',
         'phone',
-        'status'
+        'status',
+        'department_id',
+        'designation_id',
     ];
 
     /**
@@ -40,10 +40,6 @@ class User extends Authenticatable implements HasMedia
     protected $hidden = [
         'password',
         'remember_token',
-    ];
-
-    protected $appends = [
-        'image_url',
     ];
 
     protected $casts = [
@@ -64,19 +60,19 @@ class User extends Authenticatable implements HasMedia
         ];
     }
 
-    public function getImageUrlAttribute(): string
-    {
-        $media = $this->getFirstMedia('image');
-        return $media ? $media->getUrl() : asset('images/default.jpg');
-    }
-
     public function sendPasswordResetNotification($token)
     {
         $this->notify(new PasswordResetNotification($token));
     }
 
-    public function notifications()
+    public function department(): BelongsTo
     {
-        return $this->hasMany(Notification::class);
+        return $this->belongsTo(Department::class);
     }
+
+    public function designation(): BelongsTo
+    {
+        return $this->belongsTo(Designation::class);
+    }
+
 }

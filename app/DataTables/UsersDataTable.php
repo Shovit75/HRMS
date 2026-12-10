@@ -3,7 +3,6 @@
 namespace App\DataTables;
 
 use App\Models\User;
-use Yajra\DataTables\Html\Button;
 use Yajra\DataTables\Html\Column;
 use Yajra\DataTables\Services\DataTable;
 
@@ -19,6 +18,12 @@ class UsersDataTable extends DataTable
                     return str_replace('-', ' ', ucwords($role));
                 })->toArray();
                 return implode(' | ', $roles);
+            })
+            ->addColumn('department', function (User $row) {
+                return $row->department?->name ?? '—';
+            })
+            ->addColumn('designation', function (User $row) {
+                return $row->designation?->title ?? '—';
             })
             ->editColumn('created_at', function($row){
                 return $row->created_at->format('d-m-Y');
@@ -54,9 +59,9 @@ class UsersDataTable extends DataTable
     {
         $request = request();
 
-        $model = $model->select('*')->with('roles')
-            ->orderBy('created_at', 'desc')
-            ->newQuery();
+        $model = $model->newQuery()
+            ->with(['roles', 'department', 'designation'])
+            ->orderBy('created_at', 'desc');
 
         if(!auth()->user()->hasRole('Admin')){
             $model = $model->whereHas('roles', function($query) {
@@ -78,6 +83,14 @@ class UsersDataTable extends DataTable
             });
         }
 
+        if ($request->filled('department_id')) {
+            $model->where('department_id', $request->integer('department_id'));
+        }
+
+        if ($request->filled('designation_id')) {
+            $model->where('designation_id', $request->integer('designation_id'));
+        }
+
         return $model;
     }
 
@@ -89,7 +102,7 @@ class UsersDataTable extends DataTable
             ->minifiedAjax()
             ->dom('rtip')
             ->addTableClass('w-full text-sm text-left text-gray-500 dark:text-gray-400')
-            ->orderBy(6)
+            ->orderBy(8)
             ->parameters([
                 'drawCallback' => 'function() { console.log("Table drawn"); }',
             ]);
@@ -113,6 +126,12 @@ class UsersDataTable extends DataTable
                 ->orderable(false)
                 ->addClass('px-6 py-4'),
             Column::computed('role')
+                ->orderable(false)
+                ->addClass('px-6 py-4'),
+            Column::computed('department')
+                ->orderable(false)
+                ->addClass('px-6 py-4'),
+            Column::computed('designation')
                 ->orderable(false)
                 ->addClass('px-6 py-4'),
             Column::make('status')

@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
@@ -28,12 +27,6 @@ class UserSeeder extends Seeder
                 'status' => 'Active',
             ]
         );
-
-        if (!$user->hasMedia('image')) {
-            $user->addMedia(public_path('images/default.jpg'))
-                ->preservingOriginal()
-                ->toMediaCollection('image');
-        }
 
         $user->syncRoles(['Admin']);
     }

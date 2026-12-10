@@ -1,11 +1,11 @@
 <!-- resources/views/components/sidebar.blade.php -->
-<aside style="width: 15%; min-height: 93vh;" class="bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 flex-shrink-0 flex flex-col">
+<aside class="w-full shrink-0 border-b border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800 lg:min-h-[calc(100vh-4rem)] lg:w-60 lg:border-b-0 lg:border-r">
 
     <!-- Navigation -->
-    <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+    <nav class="flex items-center gap-1 overflow-x-auto px-3 py-2 lg:flex-col lg:items-stretch lg:gap-2 lg:overflow-x-visible lg:overflow-y-auto lg:px-4 lg:py-6">
 
         <!-- Section Divider -->
-        <div class="py-2 pb-4">
+        <div class="hidden py-2 pb-4 lg:block">
             <p class="px-3 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest">
                 Admin Panel
             </p>
@@ -13,67 +13,94 @@
 
         <!-- Dashboard -->
         <a href="{{ route('dashboard') }}" 
-           class="group relative flex items-center px-4 py-4 text-base font-medium rounded-xl transition-all duration-200
+           class="group relative flex min-w-max items-center rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200 lg:px-4 lg:py-4 lg:text-base
                   {{ request()->routeIs('dashboard') 
                      ? 'bg-white dark:bg-gray-800 text-gray-800 dark:text-white shadow-md' 
                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50' }}">
-            <svg class="w-6 h-6 flex-shrink-0" style="margin-right: 8px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="mr-2 h-5 w-5 shrink-0 lg:h-6 lg:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
             </svg>
             <span>Dashboard</span>
         </a>
         
-        <!-- Profile -->
+        <!-- Roles -->
+        @if(auth()->user()->hasRole('Admin'))
+            <a href="{{ route('roles.index') }}"
+               class="group relative flex min-w-max items-center rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200 lg:px-4 lg:py-4 lg:text-base
+                      {{ request()->routeIs('roles.*')
+                          ? 'bg-white dark:bg-gray-800 text-gray-800 dark:text-white shadow-md'
+                          : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50' }}">
+                <svg class="mr-2 h-5 w-5 shrink-0 lg:h-6 lg:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                </svg>
+                <span>Roles</span>
+            </a>
+        @endif
+
+        <!-- Users -->
         <a href="{{ route('users.index') }}" 
-           class="group relative flex items-center px-4 py-4 text-base font-medium rounded-xl transition-all duration-200
+           class="group relative flex min-w-max items-center rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200 lg:px-4 lg:py-4 lg:text-base
                   {{ request()->routeIs('users.index') 
                       ? 'bg-white dark:bg-gray-800 text-gray-800 dark:text-white shadow-md'
                       : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50' }}">
-            <svg class="w-6 h-6 flex-shrink-0" style="margin-right: 8px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
-            </svg>
+                <svg class="mr-2 h-5 w-5 shrink-0 lg:h-6 lg:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                </svg>
             <span>Users</span>
+        </a>
+
+        <a href="{{ route('departments.index') }}"
+            class="group relative flex min-w-max items-center rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200 lg:px-4 lg:py-4 lg:text-base
+                  {{ request()->routeIs('departments.*')
+                      ? 'bg-white dark:bg-gray-800 text-gray-800 dark:text-white shadow-md'
+                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50' }}">
+            <svg class="mr-2 h-5 w-5 shrink-0 lg:h-6 lg:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21h18M5 21V7l8-4v18m6 0V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01"></path>
+            </svg>
+            <span>Departments</span>
+        </a>
+
+        <a href="{{ route('designations.index') }}"
+            class="group relative flex min-w-max items-center rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200 lg:px-4 lg:py-4 lg:text-base
+                    {{ request()->routeIs('designations.*')
+                      ? 'bg-white dark:bg-gray-800 text-gray-800 dark:text-white shadow-md'
+                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50' }}">
+            <svg class="mr-2 h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 13v-1a8 8 0 0116 0v1"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 13h2v5H4a1 1 0 01-1-1v-3a1 1 0 011-1z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13h-2v5h2a1 1 0 001-1v-3a1 1 0 00-1-1z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 18v1a2 2 0 01-2 2h-4"/>
+            </svg>
+            <span>Designations</span>
         </a>
 
         @if(auth()->user()->hasRole('Admin'))
 
         <a href="{{ route('email-logs.index') }}" 
-           class="group relative flex items-center px-4 py-4 text-base font-medium rounded-xl transition-all duration-200
+           class="group relative flex min-w-max items-center rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200 lg:px-4 lg:py-4 lg:text-base
                   {{ request()->routeIs('email-logs.index') 
                       ? 'bg-white dark:bg-gray-800 text-gray-800 dark:text-white shadow-md'
                       : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50' }}">
-            <svg class="w-6 h-6 flex-shrink-0" style="margin-right: 8px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="mr-2 h-5 w-5 shrink-0 lg:h-6 lg:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
             </svg>
             <span>Email Logs</span>
         </a>
 
         @endif
-        
-        <a href="{{ route('notifications.index') }}" 
-           class="group relative flex items-center px-4 py-4 text-base font-medium rounded-xl transition-all duration-200
-                  {{ request()->routeIs('notifications.index') 
-                      ? 'bg-white dark:bg-gray-800 text-gray-800 dark:text-white shadow-md'
-                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50' }}">
-            <svg class="w-6 h-6 flex-shrink-0" style="margin-right: 8px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 2a6 6 0 00-6 6c0 4.314-1.5 6.5-2 7h16c-.5-.5-2-2.686-2-7a6 6 0 00-6-6z"/>
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.5 17a1.5 1.5 0 003 0h-3z"/>
-            </svg></svg>
-            <span>Notifications</span>
-        </a>
 
         <!-- Section Divider -->
-        <div class="pt-8 pb-4">
+        <div class="hidden pt-8 pb-4 lg:block">
             <p class="px-3 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest">
                 Configurations
             </p>
         </div>
-        
+
         <!-- Settings -->
         <a href="{{ route('settings.index') }}" 
-           class="group flex items-center px-4 py-4 text-base font-medium rounded-xl transition-all duration-200
+           class="group flex min-w-max items-center rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200 lg:px-4 lg:py-4 lg:text-base
                   text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50">
-            <svg class="w-6 h-6 flex-shrink-0" style="margin-right: 8px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="mr-2 h-5 w-5 shrink-0 lg:h-6 lg:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
             </svg>

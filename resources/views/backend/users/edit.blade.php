@@ -8,13 +8,13 @@
     <div class="py-2 mb-6">
         <div class="mx-auto sm:px-6 lg:px-8">
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900 dark:text-gray-100">
+                <div class="p-4 text-gray-900 dark:text-gray-100 sm:p-6">
                     
-                    <form action="{{ route('users.update', $user->id) }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+                    <form action="{{ route('users.update', $user->id) }}" method="POST" class="space-y-6">
                         @csrf
 
                         <!-- Row 1: Name and Email -->
-                        <div class="flex flex-row gap-6">
+                        <div class="flex flex-col gap-4 sm:flex-row sm:gap-6">
                             <!-- Name -->
                             <div class="flex-1">
                                 <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
@@ -51,7 +51,7 @@
                         </div>
 
                         <!-- Row 2: Phone and Role -->
-                        <div class="flex flex-row gap-6">
+                        <div class="flex flex-col gap-4 sm:flex-row sm:gap-6">
                             <!-- Phone -->
                             <div class="flex-1">
                                 <label for="phone" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
@@ -92,8 +92,50 @@
                             </div>
                         </div>
 
-                        <!-- Row 3: Password and Confirm Password -->
-                        <div class="flex flex-row gap-6">
+                        <!-- Row 3: Department and Designation -->
+                        <div class="flex flex-col gap-4 sm:flex-row sm:gap-6" data-user-assignment-selectors>
+                            <div class="flex-1">
+                                <label for="department_id" class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
+                                    Department <span class="text-gray-500">(optional)</span>
+                                </label>
+                                <select name="department_id" id="department_id" data-department-select
+                                        class="w-full rounded-md border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 @error('department_id') border-red-500 @enderror">
+                                    <option value="">No department</option>
+                                    @foreach($departments as $department)
+                                        <option value="{{ $department->id }}"
+                                            {{ (string) old('department_id', $user->department_id) === (string) $department->id ? 'selected' : '' }}>
+                                            {{ $department->name }} ({{ $department->status }})
+                                        </option>
+                                    @endforeach
+                                </select>
+                                @error('department_id')
+                                    <p class="mt-1 text-sm text-red-500">* {{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <div class="flex-1">
+                                <label for="designation_id" class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
+                                    Designation <span class="text-gray-500">(optional)</span>
+                                </label>
+                                <select name="designation_id" id="designation_id" data-designation-select
+                                        @disabled(!old('department_id', $user->department_id))
+                                        class="w-full rounded-md border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 @error('designation_id') border-red-500 @enderror">
+                                    <option value="">No designation</option>
+                                    @foreach($designations as $designation)
+                                        <option value="{{ $designation->id }}" data-department-id="{{ $designation->department_id }}"
+                                            {{ (string) old('designation_id', $user->designation_id) === (string) $designation->id ? 'selected' : '' }}>
+                                            {{ $designation->title }} — {{ $designation->department?->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                @error('designation_id')
+                                    <p class="mt-1 text-sm text-red-500">* {{ $message }}</p>
+                                @enderror
+                            </div>
+                        </div>
+
+                        <!-- Row 4: Password and Confirm Password -->
+                        <div class="flex flex-col gap-4 sm:flex-row sm:gap-6">
                             <!-- Password -->
                             <div class="flex-1">
                                 <label for="password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
@@ -122,8 +164,8 @@
                             </div>
                         </div>
 
-                        <!-- Row 4: Status -->
-                        <div class="flex flex-row gap-6">
+                        <!-- Row 5: Status -->
+                        <div class="flex flex-col gap-4 sm:flex-row sm:gap-6">
                             <!-- Status -->
                             <div class="flex-1">
                                 <label for="status" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
@@ -141,24 +183,16 @@
                                 @enderror
                             </div>
 
-                            <!-- Empty space -->
-                            <div class="flex-1">
-                                <x-image-upload 
-                                name="image" 
-                                label="Image"
-                                :current-image="$user->image_url"
-                                help-text="Leave empty to keep current image. Allowed: JPG, PNG, JPEG (Max: 1MB)" />
-                            </div>
                         </div>
 
                         <!-- Buttons -->
-                        <div class="flex items-center justify-end gap-4 pt-4">
+                        <div class="flex flex-col-reverse items-stretch justify-end gap-3 pt-4 sm:flex-row sm:items-center sm:gap-4">
                             <a href="{{ route('users.index') }}" 
-                               class="px-6 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition">
+                               class="w-full px-6 py-2 text-center bg-gray-600 text-white rounded-md hover:bg-gray-700 transition sm:w-auto">
                                 Cancel
                             </a>
                             <button type="submit" 
-                                    class="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
+                                    class="w-full px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition sm:w-auto">
                                 Update User
                             </button>
                         </div>

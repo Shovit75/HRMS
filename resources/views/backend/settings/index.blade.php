@@ -8,7 +8,7 @@
     <div class="py-2">
         <div class="mx-auto sm:px-6 lg:px-8">
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900 dark:text-gray-100">
+                <div class="p-4 text-gray-900 dark:text-gray-100 sm:p-6">
                     
                     <!-- Filter Section with Add Users Button -->
                     <div class="mb-4 flex justify-between items-center gap-4">
