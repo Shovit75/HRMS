@@ -97,6 +97,6 @@ class DesignationController extends Controller
 
     private function ensureAdmin(): void
     {
-        abort_unless(auth()->user()?->hasRole('Admin'), 403);
+        abort_unless(auth()->user()?->hasAnyRole(['Admin', 'HR']), 403);
     }
 }

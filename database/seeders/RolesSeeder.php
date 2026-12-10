@@ -14,14 +14,15 @@ class RolesSeeder extends Seeder
     {
         $role_names = [
             'Admin',
-            'Manager',
+            'HR',
+            'Employee',
             // Add more roles as needed
         ];
 
         foreach ($role_names as $role_name) {
             Role::firstOrCreate([
                 'name' => $role_name,
-                'guard_name' => 'web'
+                'guard_name' => 'web',
             ]);
         }
     }

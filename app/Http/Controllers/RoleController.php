@@ -2,23 +2,19 @@
 
 namespace App\Http\Controllers;
 
-use Spatie\Permission\Models\Role;
+use App\DataTables\RolesDataTable;
 
 class RoleController extends Controller
 {
-    public function index()
+    public function index(RolesDataTable $dataTable)
     {
         $this->ensureAdmin();
-        $roles = Role::query()
-            ->where('guard_name', 'web')
-            ->withCount('users')
-            ->orderBy('name')
-            ->paginate(15);
-        return view('backend.roles.index', compact('roles'));
+
+        return $dataTable->render('backend.roles.index');
     }
 
     private function ensureAdmin(): void
     {
-        abort_unless(auth()->user()?->hasRole('Admin'), 403);
+        abort_unless(auth()->user()?->hasAnyRole(['Admin', 'HR']), 403);
     }
 }

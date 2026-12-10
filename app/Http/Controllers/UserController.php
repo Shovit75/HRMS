@@ -18,8 +18,8 @@ class UserController extends Controller
         $roles = Role::orderBy('name','asc')->get();
         $departments = Department::orderBy('name')->get();
         $designations = Designation::with('department')->orderBy('title')->get();
-        if(!auth()->user()->hasRole('Admin')){
-            $roles = Role::orderBy('name','asc')->where('name', '!=' ,'Admin')->get();
+        if (! auth()->user()->hasAnyRole(['Admin', 'HR'])) {
+            $roles = Role::orderBy('name', 'asc')->whereNotIn('name', ['Admin', 'HR'])->get();
         }
         return $dataTable->render('backend.users.index', compact('roles', 'departments', 'designations'));
     }
@@ -28,8 +28,8 @@ class UserController extends Controller
         $roles = Role::orderBy('name','asc')->get();
         $departments = Department::orderBy('name')->get();
         $designations = Designation::with('department')->orderBy('title')->get();
-        if(!auth()->user()->hasRole('Admin')){
-            $roles = Role::orderBy('name','asc')->where('name', '!=' ,'Admin')->get();
+        if (! auth()->user()->hasAnyRole(['Admin', 'HR'])) {
+            $roles = Role::orderBy('name', 'asc')->whereNotIn('name', ['Admin', 'HR'])->get();
         }
         return view('backend.users.create', compact('roles', 'departments', 'designations'));
     }
@@ -41,7 +41,7 @@ class UserController extends Controller
             'email' => 'required|email:rfc,dns|unique:users,email',
             'phone' => 'required|numeric|digits:10',
             'password' => 'required|string|min:8|confirmed',
-            'role' => 'required|exists:roles,name',
+            'role' => ['required', $this->roleRule()],
             'status' => 'required|in:Active,Inactive',
             'department_id' => ['nullable', 'integer', 'exists:departments,id'],
             'designation_id' => [
@@ -77,8 +77,8 @@ class UserController extends Controller
         $roles = Role::orderBy('name','asc')->get();
         $departments = Department::orderBy('name')->get();
         $designations = Designation::with('department')->orderBy('title')->get();
-        if(!auth()->user()->hasRole('Admin')){
-            $roles = Role::orderBy('name','asc')->where('name', '!=' ,'Admin')->get();
+        if (! auth()->user()->hasAnyRole(['Admin', 'HR'])) {
+            $roles = Role::orderBy('name', 'asc')->whereNotIn('name', ['Admin', 'HR'])->get();
         }
         return view('backend.users.edit', compact('user', 'roles', 'departments', 'designations'));
     }
@@ -89,7 +89,7 @@ class UserController extends Controller
             'email'  => 'required|email|unique:users,email,' . $id,
             'phone'  => 'required|numeric|digits:10',
             'password' => 'nullable|string|min:8|confirmed',
-            'role'   => 'required|exists:roles,name',
+            'role'   => ['required', $this->roleRule()],
             'status' => 'required|in:Active,Inactive',
             'department_id' => ['nullable', 'integer', 'exists:departments,id'],
             'designation_id' => [
@@ -137,6 +137,17 @@ class UserController extends Controller
             return redirect()->back()->with('error', 'Something went wrong while deleting the user.')->withInput();
         }
         return redirect()->route('users.index')->with('success', 'User deleted successfully!');
+    }
+
+    private function roleRule()
+    {
+        return Rule::exists('roles', 'name')->where(function ($query) {
+            $query->where('guard_name', 'web');
+
+            if (! auth()->user()->hasAnyRole(['Admin', 'HR'])) {
+                $query->whereNotIn('name', ['Admin', 'HR']);
+            }
+        });
     }
 
 }

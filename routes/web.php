@@ -1,13 +1,16 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\RoleController;
+use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\DesignationController;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\MailtrapWebhookController;
 use App\Http\Controllers\EmailLogController;
+use App\Http\Controllers\LeaveApplicationController;
+use App\Http\Controllers\LeaveTypeController;
+use App\Http\Controllers\MailtrapWebhookController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SettingController;
+use App\Http\Controllers\UserController;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Support\Facades\Route;
 
@@ -45,6 +48,24 @@ Route::middleware('auth')->group(function () {
     Route::get('/email-logs', [EmailLogController::class, 'index'])->name('email-logs.index');
 
     Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
+
+    Route::get('/attendances', [AttendanceController::class, 'index'])->name('attendances.index');
+    Route::get('/attendances/create', [AttendanceController::class, 'create'])->name('attendances.create');
+    Route::get('/attendances/{attendance}/edit', [AttendanceController::class, 'edit'])->name('attendances.edit');
+    Route::put('/attendances/{attendance}', [AttendanceController::class, 'update'])->name('attendances.update');
+    Route::post('/attendances', [AttendanceController::class, 'store'])->name('attendances.store');
+    Route::post('/attendances/check-in', [AttendanceController::class, 'checkIn'])->name('attendances.check-in');
+    Route::post('/attendances/check-out', [AttendanceController::class, 'checkOut'])->name('attendances.check-out');
+    Route::patch('/attendances/{attendance}/status', [AttendanceController::class, 'updateStatus'])->name('attendances.update-status');
+
+    Route::resource('leave-types', LeaveTypeController::class)->except(['show']);
+
+    Route::get('/leaves', [LeaveApplicationController::class, 'index'])->name('leaves.index');
+    Route::get('/leaves/create', [LeaveApplicationController::class, 'create'])->name('leaves.create');
+    Route::get('/leaves/{leaveApplication}/edit', [LeaveApplicationController::class, 'edit'])->name('leaves.edit');
+    Route::put('/leaves/{leaveApplication}', [LeaveApplicationController::class, 'update'])->name('leaves.update');
+    Route::post('/leaves', [LeaveApplicationController::class, 'store'])->name('leaves.store');
+    Route::post('/leaves/{leaveApplication}/review', [LeaveApplicationController::class, 'review'])->name('leaves.review');
 
 });
 

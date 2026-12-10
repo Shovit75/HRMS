@@ -38,12 +38,12 @@
 
                                 <div class="w-full flex items-center gap-2 sm:w-auto sm:flex-1 sm:min-w-[180px]">
                                     <span class="text-sm font-medium whitespace-nowrap">From:</span>
-                                    <input type="date" name="from_date" class="min-w-0 flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md dark:bg-gray-700 dark:text-gray-100 dark:[color-scheme:dark]">
+                                    <input type="text" name="from_date" data-flatpickr="date" autocomplete="off" class="min-w-0 flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md dark:bg-gray-700 dark:text-gray-100">
                                 </div>
 
                                 <div class="w-full flex items-center gap-2 sm:w-auto sm:flex-1 sm:min-w-[180px]">
                                     <span class="text-sm font-medium whitespace-nowrap">To:</span>
-                                    <input type="date" name="to_date" class="min-w-0 flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md dark:bg-gray-700 dark:text-gray-100 dark:[color-scheme:dark]">
+                                    <input type="text" name="to_date" data-flatpickr="date" autocomplete="off" class="min-w-0 flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md dark:bg-gray-700 dark:text-gray-100">
                                 </div>
                                 
                                 <button type="submit" class="w-full px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 sm:w-auto">Filter</button>

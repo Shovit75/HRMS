@@ -24,7 +24,7 @@
         </a>
         
         <!-- Roles -->
-        @if(auth()->user()->hasRole('Admin'))
+        @if(auth()->user()->hasAnyRole(['Admin', 'HR']))
             <a href="{{ route('roles.index') }}"
                class="group relative flex min-w-max items-center rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200 lg:px-4 lg:py-4 lg:text-base
                       {{ request()->routeIs('roles.*')
@@ -74,7 +74,40 @@
             <span>Designations</span>
         </a>
 
-        @if(auth()->user()->hasRole('Admin'))
+        <a href="{{ route('attendances.index') }}"
+            class="group relative flex min-w-max items-center rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200 lg:px-4 lg:py-4 lg:text-base
+                    {{ request()->routeIs('attendances.*')
+                      ? 'bg-white dark:bg-gray-800 text-gray-800 dark:text-white shadow-md'
+                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50' }}">
+            <svg class="mr-2 h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+            </svg>
+            <span>Attendance</span>
+        </a>
+
+        <a href="{{ route('leaves.index') }}"
+            class="group relative flex min-w-max items-center rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200 lg:px-4 lg:py-4 lg:text-base
+                    {{ request()->routeIs('leaves.*')
+                      ? 'bg-white dark:bg-gray-800 text-gray-800 dark:text-white shadow-md'
+                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50' }}">
+            <svg class="mr-2 h-6 w-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3M4 11h16M5 5h14a1 1 0 011 1v13H4V6a1 1 0 011-1zM8 15h3m-3 3h7"></path>
+            </svg>
+            <span>Leave Applications</span>
+        </a>
+
+        @if(auth()->user()->hasAnyRole(['Admin', 'HR']))
+
+        <a href="{{ route('leave-types.index') }}"
+            class="group relative flex min-w-max items-center rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200 lg:px-4 lg:py-4 lg:text-base
+                    {{ request()->routeIs('leave-types.*')
+                      ? 'bg-white dark:bg-gray-800 text-gray-800 dark:text-white shadow-md'
+                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50' }}">
+            <svg class="mr-2 h-6 w-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 7h6m-6 4h6"></path>
+            </svg>
+            <span>Leave Types</span>
+        </a>
 
         <a href="{{ route('email-logs.index') }}" 
            class="group relative flex min-w-max items-center rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200 lg:px-4 lg:py-4 lg:text-base

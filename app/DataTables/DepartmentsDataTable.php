@@ -47,18 +47,17 @@ class DepartmentsDataTable extends DataTable
             ->minifiedAjax()
             ->dom('rtip')
             ->addTableClass('w-full text-sm text-left text-gray-500 dark:text-gray-400')
-            ->orderBy(1);
+            ->orderBy(3);
     }
 
     protected function getColumns()
     {
         return [
             Column::make('DT_RowIndex')->title('#')->searchable(false)->orderable(false),
-            Column::make('name')->title('Department'),
-            Column::make('description')->title('Description')->orderable(false),
+            Column::make('name')->title('Department')->orderable(false),
             Column::make('status')->title('Status')->orderable(false),
-            Column::make('designations_count')->title('Designations')->searchable(false),
-            Column::make('users_count')->title('Users')->searchable(false),
+            Column::make('designations_count')->title('Designations')->searchable(false)->orderable(false),
+            Column::make('users_count')->title('Users')->searchable(false)->orderable(false),
             Column::computed('actions')->title('Actions')->exportable(false)->printable(false)->orderable(false),
         ];
     }

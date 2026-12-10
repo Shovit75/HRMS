@@ -43,14 +43,14 @@ class DesignationsDataTable extends DataTable
             ->minifiedAjax()
             ->dom('rtip')
             ->addTableClass('w-full text-sm text-left text-gray-500 dark:text-gray-400')
-            ->orderBy(1);
+            ->orderBy(2);
     }
 
     protected function getColumns()
     {
         return [
             Column::make('DT_RowIndex')->title('#')->searchable(false)->orderable(false),
-            Column::make('title')->title('Job Title'),
+            Column::make('title')->title('Job Title')->orderable(false),
             Column::computed('department')->title('Department')->orderable(false),
             Column::computed('actions')->title('Actions')->exportable(false)->printable(false)->orderable(false),
         ];

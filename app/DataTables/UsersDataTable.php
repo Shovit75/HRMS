@@ -63,9 +63,9 @@ class UsersDataTable extends DataTable
             ->with(['roles', 'department', 'designation'])
             ->orderBy('created_at', 'desc');
 
-        if(!auth()->user()->hasRole('Admin')){
-            $model = $model->whereHas('roles', function($query) {
-                $query->where('name', '!=', 'Admin');
+        if (! auth()->user()->hasAnyRole(['Admin', 'HR'])) {
+            $model->whereDoesntHave('roles', function ($query) {
+                $query->whereIn('name', ['Admin', 'HR']);
             });
         }
 

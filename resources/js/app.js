@@ -2,7 +2,9 @@ import './bootstrap';
 
 import Alpine from 'alpinejs';
 import Dropzone from 'dropzone';
+import flatpickr from 'flatpickr';
 import 'dropzone/dist/dropzone.css';
+import 'flatpickr/dist/flatpickr.min.css';
 
 window.Alpine = Alpine;
 
@@ -138,12 +140,30 @@ const initializeUserDesignationSelects = () => {
     });
 };
 
+const initializeDatePickers = () => {
+    document.querySelectorAll('[data-flatpickr]').forEach((input) => {
+        const includesTime = input.dataset.flatpickr === 'datetime';
+
+        flatpickr(input, {
+            altInput: true,
+            altInputClass: input.className,
+            altFormat: includesTime ? 'F j, Y h:i K' : 'F j, Y',
+            dateFormat: includesTime ? 'Y-m-d H:i' : 'Y-m-d',
+            enableTime: includesTime,
+            time_24hr: false,
+            allowInput: true,
+        });
+    });
+};
+
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
         initializeDropzones();
         initializeUserDesignationSelects();
+        initializeDatePickers();
     }, { once: true });
 } else {
     initializeDropzones();
     initializeUserDesignationSelects();
+    initializeDatePickers();
 }
