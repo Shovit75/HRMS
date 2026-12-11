@@ -1,8 +1,8 @@
 <!-- resources/views/components/sidebar.blade.php -->
-<aside class="w-full shrink-0 border-b border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800 lg:min-h-[calc(100vh-4rem)] lg:w-60 lg:border-b-0 lg:border-r">
+<aside class="hrms-sidebar w-full shrink-0 border-b border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800 lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] lg:w-64 lg:overflow-y-auto lg:border-b-0 lg:border-r">
 
     <!-- Navigation -->
-    <nav class="flex items-center gap-1 overflow-x-auto px-3 py-2 lg:flex-col lg:items-stretch lg:gap-2 lg:overflow-x-visible lg:overflow-y-auto lg:px-4 lg:py-6">
+    <nav class="flex items-center gap-1 overflow-x-auto px-3 py-2 lg:flex-col lg:items-stretch lg:gap-1.5 lg:overflow-x-visible lg:px-4 lg:py-5">
 
         <!-- Section Divider -->
         <div class="hidden py-2 pb-4 lg:block">
@@ -85,6 +85,20 @@
             <span>Attendance</span>
         </a>
 
+
+        <a href="{{ route('leave-types.index') }}"
+            class="group relative flex min-w-max items-center rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200 lg:px-4 lg:py-4 lg:text-base
+                    {{ request()->routeIs('leave-types.*')
+                      ? 'bg-white dark:bg-gray-800 text-gray-800 dark:text-white shadow-md'
+                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50' }}">
+            <svg class="mr-2 h-6 w-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 7h6m-6 4h6"></path>
+            </svg>
+            <span>Leave Types</span>
+        </a>
+
+        @if(auth()->user()->hasAnyRole(['Admin', 'HR']))
+
         <a href="{{ route('leaves.index') }}"
             class="group relative flex min-w-max items-center rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200 lg:px-4 lg:py-4 lg:text-base
                     {{ request()->routeIs('leaves.*')
@@ -96,17 +110,52 @@
             <span>Leave Applications</span>
         </a>
 
-        @if(auth()->user()->hasAnyRole(['Admin', 'HR']))
+        @endif
 
-        <a href="{{ route('leave-types.index') }}"
+        <a href="{{ route('payroll.payslips.index') }}"
             class="group relative flex min-w-max items-center rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200 lg:px-4 lg:py-4 lg:text-base
-                    {{ request()->routeIs('leave-types.*')
+                    {{ request()->routeIs('payroll.payslips.*')
                       ? 'bg-white dark:bg-gray-800 text-gray-800 dark:text-white shadow-md'
                       : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50' }}">
             <svg class="mr-2 h-6 w-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 7h6m-6 4h6"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 3h7l5 5v13H7a2 2 0 01-2-2V5a2 2 0 012-2zM14 3v5h5M9 13h6m-6 4h6"></path>
             </svg>
-            <span>Leave Types</span>
+            <span>My Payslips</span>
+        </a>
+
+        @if(auth()->user()->hasAnyRole(['Admin', 'HR']))
+
+        <a href="{{ route('payroll.runs.index') }}"
+            class="group relative flex min-w-max items-center rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200 lg:px-4 lg:py-4 lg:text-base
+                    {{ request()->routeIs('payroll.runs.*')
+                      ? 'bg-white dark:bg-gray-800 text-gray-800 dark:text-white shadow-md'
+                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50' }}">
+            <svg class="mr-2 h-6 w-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5h16M4 10h16M4 15h10m-10 4h10M18 15v4m-2-2h4"></path>
+            </svg>
+            <span>Payroll Runs</span>
+        </a>
+
+        <a href="{{ route('payroll.profiles.index') }}"
+            class="group relative flex min-w-max items-center rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200 lg:px-4 lg:py-4 lg:text-base
+                    {{ request()->routeIs('payroll.profiles.*')
+                      ? 'bg-white dark:bg-gray-800 text-gray-800 dark:text-white shadow-md'
+                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50' }}">
+            <svg class="mr-2 h-6 w-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2m6-10a4 4 0 100-8 4 4 0 000 8zm7-1v6m-3-3h6"></path>
+            </svg>
+            <span>Employee Payroll</span>
+        </a>
+
+        <a href="{{ route('payroll.policies.index') }}"
+            class="group relative flex min-w-max items-center rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200 lg:px-4 lg:py-4 lg:text-base
+                    {{ request()->routeIs('payroll.policies.*')
+                      ? 'bg-white dark:bg-gray-800 text-gray-800 dark:text-white shadow-md'
+                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50' }}">
+            <svg class="mr-2 h-6 w-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4zm-3 9l2 2 4-4"></path>
+            </svg>
+            <span>Payroll Policies</span>
         </a>
 
         <a href="{{ route('email-logs.index') }}" 

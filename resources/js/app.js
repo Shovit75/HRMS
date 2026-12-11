@@ -12,6 +12,33 @@ Alpine.start();
 
 Dropzone.autoDiscover = false;
 
+const initializeThemeToggles = () => {
+    const updateToggles = () => {
+        const isDark = document.documentElement.classList.contains('dark');
+        const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+
+        document.querySelectorAll('[data-theme-toggle]').forEach((toggle) => {
+            toggle.setAttribute('aria-label', label);
+            toggle.setAttribute('title', label);
+            toggle.querySelector('[data-theme-label]')?.replaceChildren(label);
+            toggle.querySelector('[data-theme-icon="moon"]')?.classList.toggle('hidden', isDark);
+            toggle.querySelector('[data-theme-icon="sun"]')?.classList.toggle('hidden', !isDark);
+        });
+    };
+
+    document.querySelectorAll('[data-theme-toggle]').forEach((toggle) => {
+        toggle.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            window.localStorage.setItem('hrms-theme', isDark ? 'dark' : 'light');
+            updateToggles();
+        });
+    });
+
+    updateToggles();
+};
+
+initializeThemeToggles();
+
 document.addEventListener('click', (event) => {
     const trigger = event.target instanceof Element
         ? event.target.closest('[data-confirm-delete]')

@@ -4,36 +4,46 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
+        <meta name="color-scheme" content="light dark">
 
         <title>{{ config('app.name', 'Laravel') }}</title>
 
-        <!-- Fonts -->
+        <script>
+            (() => {
+                const theme = localStorage.getItem('hrms-theme');
+                const useDark = theme
+                    ? theme === 'dark'
+                    : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.classList.toggle('dark', useDark);
+            })();
+        </script>
+
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
         <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
 
         @stack('styles')
-        <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100 dark:bg-gray-900">
+        <div class="hrms-app-shell min-h-screen">
             @include('layouts.navigation')
 
             <div class="flex min-h-[calc(100vh-4rem)] flex-col lg:flex-row">
                 <x-sidebar />
 
-                <!-- Page Content -->
                 <main class="min-w-0 flex-1">
-
                     @isset($header)
-                        <div class="px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
-                            {{ $header }}
+                        <div class="hrms-page-header">
+                            <div class="mx-auto max-w-[1600px] px-4 py-5 sm:px-6 lg:px-8">
+                                {{ $header }}
+                            </div>
                         </div>
                     @endisset
 
-                    {{ $slot }}
-
+                    <div class="hrms-page-content">
+                        {{ $slot }}
+                    </div>
                 </main>
             </div>
         </div>

@@ -11,3 +11,384 @@
 .dropzone .dz-message {
     margin: 0;
 }
+
+:root {
+    color-scheme: light;
+    --page-bg: 248 250 252;
+    --surface: 255 255 255;
+    --surface-muted: 241 245 249;
+    --text-main: 30 41 59;
+    --text-muted: 100 116 139;
+    --line: 226 232 240;
+    --field-bg: 255 255 255;
+    --focus: 59 130 246;
+}
+
+html.dark {
+    color-scheme: dark;
+    --page-bg: 15 23 42;
+    --surface: 30 41 59;
+    --surface-muted: 15 23 42;
+    --text-main: 226 232 240;
+    --text-muted: 148 163 184;
+    --line: 51 65 85;
+    --field-bg: 15 23 42;
+    --focus: 96 165 250;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: rgb(var(--page-bg));
+    color: rgb(var(--text-main));
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+.hrms-app-shell {
+    background:
+        radial-gradient(ellipse at 75% -10%, rgb(219 234 254 / 0.62), transparent 34rem),
+        rgb(var(--page-bg));
+}
+
+html.dark .hrms-app-shell {
+    background:
+        radial-gradient(ellipse at 75% -10%, rgb(30 64 175 / 0.16), transparent 34rem),
+        rgb(var(--page-bg));
+}
+
+.hrms-page-header {
+    border-bottom: 1px solid rgb(var(--line));
+    background-color: rgb(var(--surface) / 0.86);
+    backdrop-filter: blur(14px);
+}
+
+.hrms-page-header h1,
+.hrms-page-header h2 {
+    letter-spacing: -0.025em;
+}
+
+.hrms-page-content {
+    min-height: calc(100vh - 8rem);
+    padding-bottom: 1rem;
+}
+
+.hrms-page-content > .py-2 {
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+}
+
+.hrms-page-content > .py-2 > .mx-auto {
+    width: min(100% - 2rem, 1600px);
+    padding-inline: 0;
+}
+
+.hrms-page-content .bg-white {
+    background-color: rgb(var(--surface));
+    border-color: rgb(var(--line));
+}
+
+.hrms-page-content .bg-gray-50 {
+    background-color: rgb(var(--surface-muted));
+}
+
+.hrms-page-content .bg-gray-100,
+.hrms-page-content .bg-gray-200 {
+    background-color: rgb(var(--surface-muted));
+}
+
+.hrms-page-content .text-gray-900,
+.hrms-page-content .text-gray-800,
+.hrms-page-content .text-gray-700 {
+    color: rgb(var(--text-main));
+}
+
+.hrms-page-content .text-gray-600,
+.hrms-page-content .text-gray-500,
+.hrms-page-content .text-gray-400 {
+    color: rgb(var(--text-muted));
+}
+
+.hrms-page-content .border-gray-100,
+.hrms-page-content .border-gray-200,
+.hrms-page-content .border-gray-300,
+.hrms-page-content .divide-gray-200 > :not([hidden]) ~ :not([hidden]) {
+    border-color: rgb(var(--line));
+}
+
+html.dark .hrms-page-content .border-gray-600,
+html.dark .hrms-page-content .border-gray-700 {
+    border-color: rgb(var(--line));
+}
+
+html.dark .hrms-page-content .text-gray-100,
+html.dark .hrms-page-content .text-gray-200,
+html.dark .hrms-page-content .text-gray-300 {
+    color: rgb(var(--text-main));
+}
+
+.hrms-page-content .shadow-sm,
+.hrms-page-content .shadow-md {
+    box-shadow: 0 12px 30px -20px rgb(15 23 42 / 0.28);
+}
+
+html.dark .hrms-page-content .shadow-sm,
+html.dark .hrms-page-content .shadow-md {
+    box-shadow: 0 16px 36px -22px rgb(0 0 0 / 0.68);
+}
+
+.hrms-page-content input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+.hrms-page-content select,
+.hrms-page-content textarea {
+    min-height: 2.65rem;
+    border-color: rgb(var(--line));
+    border-radius: 0.7rem;
+    background-color: rgb(var(--field-bg));
+    color: rgb(var(--text-main));
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+}
+
+.hrms-page-content textarea {
+    min-height: 6rem;
+}
+
+.hrms-page-content input::placeholder,
+.hrms-page-content textarea::placeholder {
+    color: rgb(var(--text-muted) / 0.8);
+}
+
+.hrms-page-content input:focus,
+.hrms-page-content select:focus,
+.hrms-page-content textarea:focus {
+    border-color: rgb(var(--focus));
+    outline: 0;
+    box-shadow: 0 0 0 3px rgb(var(--focus) / 0.17);
+}
+
+.hrms-page-content button,
+.hrms-page-content a[class*="bg-blue-"],
+.hrms-page-content a[class*="bg-gray-"] {
+    transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.hrms-page-content button:hover,
+.hrms-page-content a[class*="bg-blue-"]:hover,
+.hrms-page-content a[class*="bg-gray-"]:hover {
+    box-shadow: 0 5px 14px -8px rgb(15 23 42 / 0.55);
+}
+
+.hrms-page-content table.dataTable {
+    border-collapse: separate !important;
+    border-spacing: 0;
+    border: 1px solid rgb(var(--line));
+    border-radius: 0.85rem;
+    overflow: hidden;
+    color: rgb(var(--text-main));
+}
+
+.hrms-page-content table.dataTable thead th,
+.hrms-page-content table.dataTable thead td {
+    border-bottom: 1px solid rgb(var(--line));
+    background-color: rgb(var(--surface-muted));
+    color: rgb(var(--text-muted));
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.055em;
+    padding: 0.9rem 0.85rem;
+    text-transform: uppercase;
+}
+
+.hrms-page-content table.dataTable tbody td {
+    border-bottom: 1px solid rgb(var(--line));
+    padding: 0.85rem;
+}
+
+.hrms-page-content table.dataTable tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.hrms-page-content table:not(.dataTable) {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border: 1px solid rgb(var(--line));
+    border-radius: 0.85rem;
+    color: rgb(var(--text-main));
+}
+
+.hrms-page-content table:not(.dataTable) thead th {
+    background-color: rgb(var(--surface-muted));
+    color: rgb(var(--text-muted));
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+}
+
+.hrms-page-content table:not(.dataTable) tbody tr {
+    background-color: rgb(var(--surface));
+}
+
+.hrms-page-content table:not(.dataTable) tbody tr:hover {
+    background-color: rgb(var(--surface-muted));
+}
+
+.hrms-page-content table.dataTable tbody tr,
+.hrms-page-content table.dataTable.stripe tbody tr.odd,
+.hrms-page-content table.dataTable.display tbody tr.odd {
+    background-color: rgb(var(--surface));
+}
+
+.hrms-page-content table.dataTable.hover tbody tr:hover,
+.hrms-page-content table.dataTable.display tbody tr:hover {
+    background-color: rgb(var(--surface-muted));
+}
+
+.dataTables_wrapper {
+    color: rgb(var(--text-main));
+    font-size: 0.875rem;
+}
+
+.dataTables_wrapper .dataTables_length select,
+.dataTables_wrapper .dataTables_filter input {
+    min-height: 2.4rem;
+    border: 1px solid rgb(var(--line));
+    border-radius: 0.65rem;
+    background-color: rgb(var(--field-bg));
+    color: rgb(var(--text-main));
+    padding: 0.4rem 0.7rem;
+}
+
+.dataTables_wrapper .dataTables_info {
+    color: rgb(var(--text-muted));
+    padding-top: 1rem;
+}
+
+.dataTables_wrapper .dataTables_paginate {
+    padding-top: 0.65rem;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    border: 0 !important;
+    border-radius: 0.55rem;
+    color: rgb(var(--text-muted)) !important;
+    margin-inline: 0.1rem;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover,
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    border: 0 !important;
+    background: rgb(37 99 235) !important;
+    color: white !important;
+}
+
+.hrms-sidebar {
+    border-color: rgb(var(--line));
+    background-color: rgb(var(--surface) / 0.94);
+}
+
+.hrms-sidebar nav > a {
+    min-height: 2.7rem;
+    border-radius: 0.75rem;
+    padding-block: 0.65rem;
+    font-size: 0.875rem;
+}
+
+.hrms-sidebar nav > a:hover {
+    background-color: rgb(var(--surface-muted));
+}
+
+.hrms-sidebar nav > a[class*="shadow-md"] {
+    background-color: rgb(239 246 255);
+    color: rgb(29 78 216);
+    box-shadow: inset 3px 0 0 rgb(37 99 235);
+}
+
+html.dark .hrms-sidebar nav > a[class*="shadow-md"] {
+    background-color: rgb(30 58 138 / 0.3);
+    color: rgb(191 219 254);
+    box-shadow: inset 3px 0 0 rgb(96 165 250);
+}
+
+.hrms-sidebar nav > div p {
+    letter-spacing: 0.12em;
+}
+
+.guest-shell {
+    background:
+        radial-gradient(ellipse at 50% 0%, rgb(219 234 254 / 0.72), transparent 32rem),
+        rgb(var(--page-bg));
+}
+
+.landing-shell {
+    background:
+        radial-gradient(ellipse at 75% 10%, rgb(219 234 254 / 0.68), transparent 38rem),
+        rgb(var(--page-bg));
+}
+
+html.dark .landing-shell {
+    background:
+        radial-gradient(ellipse at 75% 10%, rgb(30 64 175 / 0.18), transparent 38rem),
+        rgb(var(--page-bg));
+}
+
+html.dark .guest-shell {
+    background:
+        radial-gradient(ellipse at 50% 0%, rgb(30 64 175 / 0.2), transparent 32rem),
+        rgb(var(--page-bg));
+}
+
+.flatpickr-calendar {
+    border: 1px solid rgb(var(--line));
+    border-radius: 0.85rem;
+    box-shadow: 0 18px 40px -20px rgb(15 23 42 / 0.45);
+}
+
+html.dark .flatpickr-calendar {
+    border-color: rgb(var(--line));
+    background: rgb(var(--surface));
+    box-shadow: 0 18px 40px -20px rgb(0 0 0 / 0.75);
+}
+
+html.dark .flatpickr-calendar,
+html.dark .flatpickr-calendar .flatpickr-months,
+html.dark .flatpickr-calendar .flatpickr-weekdays,
+html.dark .flatpickr-calendar .flatpickr-time,
+html.dark .flatpickr-calendar .flatpickr-innerContainer {
+    background: rgb(var(--surface));
+    color: rgb(var(--text-main));
+}
+
+html.dark .flatpickr-calendar .flatpickr-month,
+html.dark .flatpickr-calendar .flatpickr-weekday,
+html.dark .flatpickr-calendar .flatpickr-day,
+html.dark .flatpickr-calendar .flatpickr-time input,
+html.dark .flatpickr-calendar .flatpickr-time .flatpickr-am-pm {
+    color: rgb(var(--text-main));
+    fill: rgb(var(--text-main));
+}
+
+html.dark .flatpickr-calendar .flatpickr-day:hover,
+html.dark .flatpickr-calendar .flatpickr-day.prevMonthDay,
+html.dark .flatpickr-calendar .flatpickr-day.nextMonthDay {
+    color: rgb(var(--text-muted));
+}
+
+html.dark .flatpickr-calendar .flatpickr-day.selected,
+html.dark .flatpickr-calendar .flatpickr-day.startRange,
+html.dark .flatpickr-calendar .flatpickr-day.endRange {
+    background: rgb(37 99 235);
+    border-color: rgb(37 99 235);
+    color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
